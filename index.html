@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="peacock">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Modern Personal Showcase</title>
+  <meta name="description" content="Personal portfolio showcasing education, projects, research papers, certifications, hackathons, and inspirations." />
+
+  <!-- Preconnect & dynamic Google Fonts stylesheet updated at runtime -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link id="dynamic-fonts-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Global Mouse-Reactive Peacock Backdrop -->
+  <div class="site-backdrop" aria-hidden="true">
+    <div class="peacock-aurora"></div>
+    <canvas id="peacock-silk-canvas"></canvas>
+  </div>
+
+  <!-- Live CMS Announcement Ticker -->
+  <div class="live-ticker-bar hidden" id="live-ticker-bar" aria-live="polite">
+    <span class="ticker-badge">LIVE</span>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="live-ticker-text"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation (revealed after Visitor Sign-In) -->
+  <header class="navbar hidden" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="nav-brand">
+        <span class="brand-dot"></span>
+        <span id="nav-brand-text">Portfolio</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#internships">Internships</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#hackathons">Hackathons</a>
+        <a href="#mentors">Inspirations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="pill-btn pill-ghost" id="visitor-status-btn" title="Signed-in Visitor">
+          <span class="status-indicator"></span>
+          <span id="visitor-status-label">Visitor</span>
+        </span>
+        <button type="button" class="pill-btn pill-ghost hidden" id="visitor-logout-btn" title="Log out">
+          Log Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Portfolio Content -->
+  <main id="portfolio-main">
+    <!-- 1. HOME / HERO -->
+    <section id="home" class="section hero-section">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill" id="hero-badge">Open to Opportunities</div>
+          <h1 class="hero-title" id="hero-name">Your Name</h1>
+          <div class="hero-role-stage" aria-live="polite">
+            <p class="hero-subtitle hero-role-text" id="hero-headline"></p>
+          </div>
+          <p class="hero-summary" id="hero-intro">
+            Welcome to my interactive portfolio. Explore my academic journey, projects with research papers and web publications, verified certifications, hackathons, and the mentors who inspire my work.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="explore-portfolio-btn">Explore Portfolio &rarr;</button>
+          </div>
+          <div class="social-row" id="hero-socials"></div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-frame tilt-3d" id="hero-portrait-frame">
+            <img id="hero-portrait-img" alt="Profile portrait" class="hidden" />
+            <div id="hero-portrait-fallback" class="portrait-fallback">
+              <span id="hero-initials">YN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="portfolio-inner" class="inner-sections hidden">
+    <!-- 2. ABOUT ME -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 &mdash; Introduction</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="about-grid">
+          <div class="card about-bio-card">
+            <p class="about-bio-text" id="about-bio"></p>
+            <div class="about-stats" id="about-stats"></div>
+          </div>
+          <div class="card about-skills-card">
+            <h3 class="card-subtitle">Core Skills &amp; Tools</h3>
+            <div class="chip-grid" id="about-skills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 &mdash; Academic Journey</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="timeline" id="education-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. INTERNSHIPS -->
+    <section id="internships" class="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-kicker">03 &mdash; Experience</span>
+            <h2 class="section-title">Internships</h2>
+          </div>
+          <p class="section-hint">Includes offer letters, recommendation letters, completion certificates, and report cards.</p>
+        </div>
+        <div class="cards-grid cards-grid-2" id="internships-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-kicker">04 &mdash; Work &amp; Research</span>
+            <h2 class="section-title">Projects &amp; Publications</h2>
+          </div>
+          <p class="section-hint">Click any project thumbnail to view photos, PDFs, papers, and web publications.</p>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICATIONS -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-kicker">05 &mdash; Credentials</span>
+            <h2 class="section-title">Certifications</h2>
+          </div>
+          <p class="section-hint">Click any organization logo to explore its certificates, PDFs, and verification links.</p>
+        </div>
+        <div class="cards-grid cards-grid-3" id="certifications-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. HACKATHONS & IDEATHONS -->
+    <section id="hackathons" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">06 &mdash; Competitions &amp; Events</span>
+          <h2 class="section-title">Hackathons &amp; Ideathons</h2>
+        </div>
+        <div class="cards-grid cards-grid-2" id="hackathons-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. INSPIRATIONS & MENTORS -->
+    <section id="mentors" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">07 &mdash; Guidance</span>
+          <h2 class="section-title">Inspirations &amp; Mentors</h2>
+        </div>
+        <div class="cards-grid cards-grid-3" id="mentors-grid"></div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT ME -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">08 &mdash; Get in Touch</span>
+          <h2 class="section-title">Contact Me</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="card contact-info-card">
+            <h3 class="card-subtitle">Let's Connect</h3>
+            <p class="muted-text" id="contact-subtitle">
+              Feel free to reach out for collaborations, research discussions, or opportunities.
+            </p>
+            <div class="contact-links-list" id="contact-links"></div>
+          </div>
+
+          <form class="card contact-form" id="contact-form">
+            <h3 class="card-subtitle">Send a Message</h3>
+            <div class="form-row">
+              <label>
+                <span>Your Name</span>
+                <input type="text" id="contact-name" required placeholder="Jane Doe" />
+              </label>
+              <label>
+                <span>Your Email</span>
+                <input type="email" id="contact-email" required placeholder="jane@example.com" />
+              </label>
+            </div>
+            <label>
+              <span>Subject</span>
+              <input type="text" id="contact-subject" placeholder="Collaboration / Opportunity" />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea id="contact-message" rows="4" required placeholder="Write your message here..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary" id="contact-submit-btn">Send Message</button>
+            <p class="form-feedback" id="contact-feedback"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="footer hidden" id="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy">&copy; 2026 Portfolio</span>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="footer-visitor-btn">Visitor Log Out</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT EXPLORER MODAL -->
+  <div class="modal-backdrop hidden" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" id="pm-close" aria-label="Close project modal">&times;</button>
+      <div id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- VISITOR LOGIN MODAL (Name + Email) -->
+  <div class="modal-backdrop hidden" id="visitor-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close hidden" id="vm-close" aria-label="Close visitor modal">&times;</button>
+      <div class="modal-badge">Visitor Access</div>
+      <h2 id="vm-title" class="modal-title">Welcome to My Portfolio</h2>
+      <p class="muted-text" id="vm-desc">
+        Please enter your name and email to continue and view full project details, papers, and media.
+      </p>
+      <form id="visitor-login-form" class="stack-form">
+        <label>
+          <span>Full Name</span>
+          <input type="text" id="visitor-name" required placeholder="e.g. Alex Rivera" />
+        </label>
+        <label>
+          <span>Email Address</span>
+          <input type="email" id="visitor-email" required placeholder="e.g. alex@company.com" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Continue to Portfolio</button>
+        <p class="form-feedback" id="visitor-feedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN CMS OVERLAY -->
+  <div class="admin-overlay hidden" id="admin-overlay" role="dialog" aria-modal="true" aria-label="Owner Admin CMS">
+    <!-- Admin Login View -->
+    <div class="admin-login-wrap" id="admin-login-view">
+      <div class="modal-card modal-sm">
+        <button type="button" class="modal-close" id="admin-login-close" aria-label="Close Admin CMS">&times;</button>
+        <div class="modal-badge">Owner Only</div>
+        <h2 class="modal-title">Admin CMS Portal</h2>
+        <p class="muted-text" id="admin-mode-hint"></p>
+        <form id="admin-login-form" class="stack-form">
+          <label>
+            <span>Owner Email</span>
+            <input type="email" id="admin-email" required placeholder="you@example.com" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="admin-password" required placeholder="Enter your password" />
+          </label>
+          <button type="submit" class="btn btn-primary btn-full">Sign In to CMS</button>
+          <p class="form-feedback" id="admin-login-feedback"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Workspace View -->
+    <div class="admin-studio hidden" id="admin-studio-view">
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <strong>Portfolio CMS</strong>
+          <span class="env-pill" id="admin-env-pill">Local Preview</span>
+        </div>
+        <nav class="admin-nav" id="admin-nav">
+          <button type="button" class="admin-tab active" data-tab="profile">Home &amp; About</button>
+          <button type="button" class="admin-tab" data-tab="education">Education</button>
+          <button type="button" class="admin-tab" data-tab="internships">Internships &amp; Docs</button>
+          <button type="button" class="admin-tab" data-tab="projects">Projects &amp; PDFs</button>
+          <button type="button" class="admin-tab" data-tab="certifications">Certifications</button>
+          <button type="button" class="admin-tab" data-tab="hackathons">Hackathons &amp; Ideathons</button>
+          <button type="button" class="admin-tab" data-tab="mentors">Mentors &amp; Inspirations</button>
+          <button type="button" class="admin-tab" data-tab="theme">Fonts &amp; Theme Studio</button>
+          <button type="button" class="admin-tab" data-tab="visitors">Visitor Log &amp; Messages</button>
+        </nav>
+        <div class="admin-sidebar-footer">
+          <button type="button" class="btn btn-secondary btn-sm btn-full" id="cms-export-btn">Export config.json</button>
+          <label class="btn btn-secondary btn-sm btn-full file-btn">
+            Import config.json
+            <input type="file" id="cms-import-input" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-danger btn-sm btn-full" id="cms-logout-btn">Sign Out</button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <h2 id="admin-panel-title">Home &amp; About</h2>
+            <p class="muted-text" id="admin-save-status">All changes saved</p>
+          </div>
+          <div class="admin-topbar-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="cms-save-btn">Save &amp; Publish</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cms-close-btn">Back to Site</button>
+          </div>
+        </header>
+        <div class="admin-content" id="admin-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
