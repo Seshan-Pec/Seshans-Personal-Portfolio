@@ -1,5 +1,11 @@
 # R. Seshan | Personal Portfolio
 
+## Copyright Notice
+
+Copyright © 2026 R Seshan. All Rights Reserved.
+
+This repository and its source code are the intellectual property of R Seshan. No permission is granted to copy, modify, distribute, reproduce, or reuse any part of this source code without prior written permission from the owner.
+
 ### B.Tech Information Technology Undergraduate | Aspiring Software Developer | Technology Enthusiast
 
 Welcome to my personal portfolio! This repository showcases my academic journey, technical skills, software development projects, internship experiences, professional certifications, and achievements.
