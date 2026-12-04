@@ -74,16 +74,16 @@ I continuously develop my technical and professional capabilities through progra
 
 ### Higher Secondary Education
 
-**VVIS – Vidyaa Vikas Senior Secondary School**
+**VVIS – Vidyaa Vikas International School**
 
-- Board: Central Board of Secondary Education (CBSE)
+- Board: CBSE
 - Qualification: Class XII
 - Year of Completion: 2025
 - Percentage: 83.3%
 
 ### Secondary Education
 
-**VVIS – Vidyaa Vikas Senior Secondary School**
+**VVIS – Vidyaa Vikas International School**
 
 - Board: CBSE
 - Qualification: Class X
@@ -105,7 +105,7 @@ I continuously develop my technical and professional capabilities through progra
 |---|---|
 | Programming | C, C++, Java, Python |
 | Frontend Development | HTML5, CSS3, JavaScript |
-| Full-Stack Development | MEAN Stack, Web Application Development |
+| Full-Stack Development | MERN Stack, Web Application Development |
 | Database | SQL, Database Management |
 | Artificial Intelligence | AI, Generative AI, Machine Learning |
 | Tools | Visual Studio Code, Git, GitHub |
@@ -179,10 +179,10 @@ An opportunity to explore generative artificial intelligence and understand the 
 - AI-Powered Solutions
 - Emerging AI Technologies
 
-### 4. Full Stack Development Intern – Skill Nexus
+### 4. Full Stack Developer Intern – Skill Nexus
 
-**Role:** Full Stack Development Intern  
-**Specialization:** MEAN Stack Development  
+**Role:** Full Stack Developer  
+**Specialization:** MERN Stack Development  
 **Program:** AICTE National Internship Portal  
 **Status:** Selected – Offer Letter Received
 
