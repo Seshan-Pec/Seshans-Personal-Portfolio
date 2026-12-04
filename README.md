@@ -1,41 +1,104 @@
-# Personal Portfolio + Owner CMS + Visitor Portal
+## Education
 
-A modern, zero-build static portfolio designed for **GitHub Pages** with a built-in **Owner-Only Admin CMS** (upload project thumbnails, photos, PDFs/papers, manage all 8 sections, and customize fonts/colors live without touching code) and a **Visitor Login** (Name + Email tracking).
+### Undergraduate Education
 
-## Sections Included
-1. **Home** — Hero intro, availability badge, and quick social links (LinkedIn, GitHub, Email)
-2. **About Me** — Bio, highlights, and core skills
-3. **Education** — Previous education and currently pursuing degree
-4. **Internships** — Internship roles with offer letters, recommendation letters, completion certificates, and report cards
-5. **Projects** — Thumbnail photo cards that open a rich modal with gallery photos, **PDFs / research papers**, and **web publication** links
-6. **Certifications** — Earned & online verified credentials with verification links and certificate uploads
-7. **Hackathons & Ideathons** — Events attended, roles, outcomes, and media
-8. **Inspirations & Mentors** — Mentor cards with portraits, titles, and personal notes
-9. **Contact Me** — Direct contact links and message form
+**Panimalar Engineering College, Chennai**
+
+- Degree: Bachelor of Technology (B.Tech)
+- Department: Information Technology
+- Status: Currently Pursuing
+
+**Academic Performance:**
+
+| Semester | CGPA |
+|---|---:|
+| Semester I | 9.545 |
+| Semester II | 9.588 |
+
+### Higher Secondary Education
+
+**Vidyaa Vikas International School (VVIS)**
+
+- Board: Central Board of Secondary Education (CBSE)
+- Qualification: Class XII
+- Year of Completion: 2025
+- Percentage: 83.3%
+
+### Secondary Education
+
+**Vidyaa Vikas International School (VVIS)**
+
+- Board: Central Board of Secondary Education (CBSE)
+- Qualification: Class X
+- Percentage: 80%
+
+### Additional Qualifications
+
+**Typewriting Certifications – Tamil Nadu Department of Technical Education**
+
+- Tamil Typewriting – Junior Grade, First Class with Distinction.
+- English Typewriting – Junior Grade, First Class with Distinction.
+- English Typewriting – Senior Grade.
 
 ---
 
-## Running Locally (Preview Mode)
-No build step is needed. Open the folder with any static server, e.g.:
-```bash
-python -m http.server 8080
-```
-Then visit `http://localhost:8080`.
-In **Local Preview Mode** (before connecting Supabase), changes, uploaded PDFs/images, and visitor logins are stored in your browser (`localStorage` + `IndexedDB`). Demo Admin credentials in Local Preview Mode are `admin@portfolio.local` / `admin123`.
+## Internship Experience
 
----
+### 1. Python Developer Intern – Alfido Tech
 
-## Deploying Live to GitHub Pages + Supabase
-GitHub Pages hosts static HTML/CSS/JS files. To enable **real owner-only login**, **cloud PDF/photo uploads**, and **centralized visitor logs** across all devices:
+**Role:** Python Developer Intern
 
-1. **Create a Supabase Project** at [supabase.com](https://supabase.com) (free tier).
-2. **Create your Owner User**: In Supabase Dashboard → **Authentication → Users → Add User**, create a user with your email and a strong password. (Disable public signups in Authentication → Providers → Email if you want extra lock-down; RLS also blocks non-owner emails.)
-3. **Run the Database & Storage Setup**:
-   - Open `supabase_setup.sql`, replace `'YOUR_ADMIN_EMAIL@example.com'` (all 6 occurrences) with your exact owner email.
-   - Paste and run it in Supabase **SQL Editor**.
-4. **Configure the Frontend**:
-   - Open `js/supabase-config.js` and fill in `url`, `anonKey` (from Supabase Project Settings → API), and `adminEmail`.
-5. **Publish on GitHub Pages**:
-   - Push this folder to a GitHub repository.
-   - Go to **Repo Settings → Pages → Source: Deploy from a branch (`main` / `/root`)**.
-   - Your portfolio is live at `https://<your-username>.github.io/<repo-name>/` — ready to link on LinkedIn!
+An opportunity to strengthen Python programming knowledge and gain practical exposure to software development.
+
+**Focus Areas:**
+- Python Programming
+- Problem-Solving
+- Programming Logic
+- Application Development
+- Practical Coding
+
+### 2. Full Stack Development Intern – CodeMax
+
+**Role:** Full Stack Developer Intern
+
+An opportunity to develop knowledge of frontend and backend technologies and understand the development of complete web applications.
+
+**Focus Areas:**
+- Frontend Development
+- Backend Development
+- Web Technologies
+- Database Integration
+- Full-Stack Application Development
+
+### 3. Generative AI Intern – CodeMax
+
+**Role:** Generative AI Intern
+
+An opportunity to explore generative artificial intelligence and understand AI-powered applications and emerging technologies.
+
+**Focus Areas:**
+- Generative Artificial Intelligence
+- AI Tools and Applications
+- Prompt Engineering
+- AI-Powered Solutions
+- Emerging AI Technologies
+
+### 4. Full Stack Development Intern – Skill Nexus
+
+**Role:** Full Stack Development Intern
+
+**Specialization:** MEAN Stack Development
+
+**Program:** AICTE National Internship Portal
+
+**Status:** Selected – Offer Letter Received
+
+An opportunity to strengthen practical full-stack development skills and gain exposure to modern web application technologies.
+
+**Focus Areas:**
+- MongoDB
+- Express.js
+- Angular
+- Node.js
+- Frontend and Backend Integration
+- Full-Stack Application Development
