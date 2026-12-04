@@ -30,7 +30,7 @@ export const DEFAULT_PORTFOLIO = {
     headline: 'B.Tech Information Technology • Aspiring Software Developer • Technology Enthusiast',
     intro:
       'Enthusiastic Information Technology undergraduate at Panimalar Engineering College, passionate about software development, emerging technologies, and turning ideas into meaningful technological solutions.',
-    avatarUrl: './assets/profile.jpg',
+    avatarUrl: './profile.jpg',
     aboutBio:
       'I am R. Seshan, an enthusiastic Information Technology undergraduate at Panimalar Engineering College, passionate about software development, emerging technologies, and innovation. I am a curious learner, practical problem-solver, and aspiring developer committed to transforming ideas into meaningful technological solutions.\n\nI actively explore programming, full-stack web development, AI/ML, NLP, and database systems while participating in Stanford University online coursework and industry-oriented certification programs.\n\nMy approach is simple: learn continuously, practice consistently, and build something meaningful.',
     stats: [
