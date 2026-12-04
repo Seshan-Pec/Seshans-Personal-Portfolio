@@ -74,7 +74,7 @@ I continuously develop my technical and professional capabilities through progra
 
 ### Higher Secondary Education
 
-**VVIS – Vive Vikas Senior Secondary School**
+**VVIS – Vidyaa Vikas Senior Secondary School**
 
 - Board: Central Board of Secondary Education (CBSE)
 - Qualification: Class XII
@@ -83,10 +83,11 @@ I continuously develop my technical and professional capabilities through progra
 
 ### Secondary Education
 
-**VVIS – Vive Vikas Senior Secondary School**
+**VVIS – Vidyaa Vikas Senior Secondary School**
 
 - Board: CBSE
 - Qualification: Class X
+- Year of Completion: 2023
 - Percentage: 80%
 
 ### Additional Qualification
