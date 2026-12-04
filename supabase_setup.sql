@@ -1,7 +1,8 @@
+
 -- =============================================================================
 -- Portfolio + Admin CMS + Visitor Log Schema for Supabase
 -- Run this entire script in your Supabase Dashboard -> SQL Editor.
--- IMPORTANT: Replace 'YOUR_ADMIN_EMAIL@example.com' below with YOUR email!
+-- Admin email: seshanper07@gmail.com
 -- =============================================================================
 
 -- 1. Portfolio Content & Theme Configuration (single-row state store)
@@ -13,7 +14,7 @@ create table if not exists public.portfolio_state (
 
 alter table public.portfolio_state enable row level security;
 
--- Everyone visiting your GitHub Pages site can read the portfolio content & theme
+-- Everyone visiting your GitHub Pages site can read portfolio content & theme
 drop policy if exists "Public can read portfolio_state" on public.portfolio_state;
 create policy "Public can read portfolio_state"
   on public.portfolio_state
@@ -21,14 +22,14 @@ create policy "Public can read portfolio_state"
   to anon, authenticated
   using (true);
 
--- ONLY the site owner (matching your email) can create/update/delete portfolio content
+-- ONLY the site owner can create/update/delete portfolio content
 drop policy if exists "Owner can write portfolio_state" on public.portfolio_state;
 create policy "Owner can write portfolio_state"
   on public.portfolio_state
   for all
   to authenticated
-  using ((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com')
-  with check ((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com');
+  using ((auth.jwt() ->> 'email') = 'seshanper07@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'seshanper07@gmail.com');
 
 
 -- 2. Visitor Login Tracking (Name + Email)
@@ -56,14 +57,14 @@ create policy "Owner can read visitor_logs"
   on public.visitor_logs
   for select
   to authenticated
-  using ((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com');
+  using ((auth.jwt() ->> 'email') = 'seshanper07@gmail.com');
 
 drop policy if exists "Owner can delete visitor_logs" on public.visitor_logs;
 create policy "Owner can delete visitor_logs"
   on public.visitor_logs
   for delete
   to authenticated
-  using ((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com');
+  using ((auth.jwt() ->> 'email') = 'seshanper07@gmail.com');
 
 
 -- 3. Contact Form Messages
@@ -78,6 +79,7 @@ create table if not exists public.contact_messages (
 
 alter table public.contact_messages enable row level security;
 
+-- Visitors can submit contact messages
 drop policy if exists "Public can insert contact_messages" on public.contact_messages;
 create policy "Public can insert contact_messages"
   on public.contact_messages
@@ -85,19 +87,20 @@ create policy "Public can insert contact_messages"
   to anon, authenticated
   with check (true);
 
+-- ONLY the site owner can read or delete contact messages
 drop policy if exists "Owner can read contact_messages" on public.contact_messages;
 create policy "Owner can read contact_messages"
   on public.contact_messages
   for select
   to authenticated
-  using ((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com');
+  using ((auth.jwt() ->> 'email') = 'seshanper07@gmail.com');
 
 drop policy if exists "Owner can delete contact_messages" on public.contact_messages;
 create policy "Owner can delete contact_messages"
   on public.contact_messages
   for delete
   to authenticated
-  using ((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com');
+  using ((auth.jwt() ->> 'email') = 'seshanper07@gmail.com');
 
 
 -- 4. Storage Bucket for Photos, Thumbnails, Mentor Portraits & Project PDFs
@@ -121,7 +124,7 @@ create policy "Owner can upload portfolio media"
   to authenticated
   with check (
     bucket_id = 'portfolio-media'
-    and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com'
+    and (auth.jwt() ->> 'email') = 'seshanper07@gmail.com'
   );
 
 drop policy if exists "Owner can update portfolio media" on storage.objects;
@@ -131,7 +134,7 @@ create policy "Owner can update portfolio media"
   to authenticated
   using (
     bucket_id = 'portfolio-media'
-    and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com'
+    and (auth.jwt() ->> 'email') = 'seshanper07@gmail.com'
   );
 
 drop policy if exists "Owner can delete portfolio media" on storage.objects;
@@ -141,5 +144,5 @@ create policy "Owner can delete portfolio media"
   to authenticated
   using (
     bucket_id = 'portfolio-media'
-    and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com'
+    and (auth.jwt() ->> 'email') = 'seshanper07@gmail.com'
   );
